@@ -2,7 +2,7 @@
 
 以 Promise 的方式使用 React Native 弹窗组件，支持多种使用方式，简化弹窗的异步交互逻辑。
 
-RN 版本不提供 Web 静态 `asyncModalRender()` 挂载 API；下面的基础示例沿用 main 分支的“输入弹窗 + 非标准弹窗适配”内容，并通过 `useAsyncModalRender()` 的 `holder` 在页面内完成挂载。
+下面的基础示例展示“输入弹窗 + 非标准弹窗适配”内容，并通过 `useAsyncModalRender()` 的 `holder` 在页面内完成挂载。
 
 ## 代码演示
 
@@ -516,4 +516,4 @@ function openMappedModal() {
 2. 弹窗组件需要在适当的时机调用 `onOk` 或 `onCancel`。
 3. 使用 `useAsyncModalRender` 时，必须将 `holder` 元素放置在组件 JSX 中。
 4. 使用 `useAsyncModalRenderContext` 时，必须确保组件在 `AsyncModalRenderProvider` 内部。
-5. RN 版本只从 `async-modal-render-native` 导入，不使用 Web 静态 `asyncModalRender()`。
+5. 只从 `async-modal-render-native` 导入所需 API。

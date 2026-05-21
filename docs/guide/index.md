@@ -1,6 +1,6 @@
 # 快速开始
 
-`async-modal-render-native` 通过 Promise 调用 React Native 弹窗组件。RN 版本没有静态 DOM 挂载能力，请使用 Context 或 Hook。
+`async-modal-render-native` 通过 Promise 调用 React Native 弹窗组件，请使用 Context 或 Hook。
 
 ## 安装
 
@@ -97,4 +97,4 @@ return (
 2. Hook 模式必须渲染 `{holder}`。
 3. Context 模式必须在 `AsyncModalRenderProvider` 内部调用。
 4. 持久化模式中，同一 `persistent` key 必须对应同一个组件引用。
-5. RN 版本只从 `async-modal-render-native` 导入，不使用 `asyncModalRender()`。
+5. 只从 `async-modal-render-native` 导入所需 API。

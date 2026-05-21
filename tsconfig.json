@@ -10,9 +10,6 @@
     "target": "ES2015",
     "module": "ESNext",
     "paths": {
-      "async-modal-render": [
-        "src"
-      ],
       "async-modal-render-native": [
         "src"
       ]

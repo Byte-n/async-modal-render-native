@@ -1,11 +1,11 @@
 ---
-name: async-modal-render-best-practices
+name: async-modal-render-native-best-practices
 description: "async-modal-render-native 使用指南。TRIGGER when: code imports 'async-modal-render-native'; code uses useAsyncModalRenderContext, useAsyncModalRender, renderQuiet, renderPersistent, renderFactory, withAsyncModalPropsMapper; user asks to call/open/invoke a React Native modal or dialog asynchronously; user asks about render vs renderQuiet vs renderPersistent. SKIP: creating modal component internals (use async-modal-component-guide instead)."
 ---
 
 # async-modal-render-native 使用指南
 
-以 Promise 方式调用 React Native 弹窗组件：`onOk` resolve，`onCancel` reject。RN 版本没有静态 `asyncModalRender()`，只能使用 Context 或 Hook。
+以 Promise 方式调用 React Native 弹窗组件：`onOk` resolve，`onCancel` reject。使用 Context 或 Hook。
 
 ## 决策流程
 

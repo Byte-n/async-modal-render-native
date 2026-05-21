@@ -3,9 +3,9 @@
 [![npm version](https://img.shields.io/npm/v/async-modal-render-native.svg)](https://www.npmjs.com/package/async-modal-render-native)
 [![license](https://img.shields.io/npm/l/async-modal-render-native.svg)](https://github.com/Byte-n/async-modal-render-native/blob/main/LICENSE)
 
-React Native 弹窗 Promise 化工具库。它保留 async-modal-render 的 Hook / Context 调用模型，让弹窗组件通过 `onOk` resolve、`onCancel` reject，并用 `async/await` 编排后续流程。
+React Native 弹窗 Promise 化工具库。通过 Hook / Context 调用弹窗组件，让弹窗组件通过 `onOk` resolve、`onCancel` reject，并用 `async/await` 编排后续流程。
 
-RN 版本不提供 Web 的静态 `asyncModalRender()` 挂载 API；请使用 `AsyncModalRenderProvider` 或 `useAsyncModalRender()` 的 `holder`。
+请使用 `AsyncModalRenderProvider` / `useAsyncModalRenderContext()`，或使用 `useAsyncModalRender()` 并渲染 `holder`。
 
 ## 安装
 

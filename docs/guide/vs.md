@@ -1,6 +1,6 @@
 # VS
 
-`async-modal-render` 结合了函数式调用的便利性和对现有组件的低侵入性，在开发效率、代码质量和维护性上都有显著优势。
+`async-modal-render-native` 结合了函数式调用的便利性和对现有组件的低侵入性，在 React Native 弹窗开发效率、代码质量和维护性上都有显著优势。
 
 ## 优势概览
 
@@ -107,7 +107,7 @@ await render(
 
 **NiceModal:** UI 组件内部必须引入 `nice-modal-react` 库，并使用 `useModal` Hook。这使得 UI 组件与特定库深度耦合，难以在不使用 NiceModal 的场景下复用（例如直接作为常规组件嵌入页面）。
 
-**Async Modal Render:** UI 组件完全不需要引入 `async-modal-render`。它只是一个普通的 React 组件，通过 Props 接收回调。库的逻辑完全封装在调用层，实现真正的非侵入式设计。
+**Async Modal Render:** UI 组件完全不需要引入 `async-modal-render-native`。它只是一个普通的 React 组件，通过 Props 接收回调。库的逻辑完全封装在调用层，实现真正的非侵入式设计。
 
 如果组件一开始就是用 `NiceModal.create` 创建的，则无法直接调用、或直接传递给第三方组件、框架使用，必须依赖 `NiceModal.show` 调用。
 
@@ -129,14 +129,14 @@ NiceModal.show(SelectUserModal, { ... })
 import { register } from 'xxx';
 register('select-user', SelectUserModal)
 
-// ✅ 可以在其他组件中使用，不依赖任何 async-modal-render 的支持。此函数内部仅是做了 props 字段名称映射与TS类型约束
+// ✅ 可以在其他组件中使用，不依赖任何 async-modal-render-native 的支持。此函数内部仅是做了 props 字段名称映射与 TS 类型约束
 const TempComp = withAsyncModalPropsMapper(Xxxx, ['onConfirm', 'onClose'])
 ```
 
 ### 2.3 自动生命周期管理 (Auto Lifecycle)
 
-**NiceModal:** 默认行为是“保留”。关闭弹窗后，DOM 节点仍然存在，必须显式调用 `modal.remove()` 才能销毁。容易造成内存泄漏。
-**Async Modal Render:** 默认行为是“销毁”。`render` Promise 结束后，库会自动卸载组件并清理 DOM。天然杜绝内存泄漏。默认销毁保证了每次打开都是全新的状态 (Reset)。同时提供了显式的持久化选项 (`persistent` key)
+**NiceModal:** 默认行为是“保留”。关闭弹窗后，组件实例仍然存在，必须显式调用 `modal.remove()` 才能销毁。容易造成内存泄漏。
+**Async Modal Render:** 默认行为是“销毁”。`render` Promise 结束后，库会自动卸载组件并清理实例。天然杜绝内存泄漏。默认销毁保证了每次打开都是全新的状态 (Reset)。同时提供了显式的持久化选项 (`persistent` key)
 ，控制权更精准。
 ```tsx
 // NiceModal
@@ -155,7 +155,7 @@ const SelectUserModal = NiceModal.create((props) => {
 // ✅只能通过 `NiceModal.show` 调用 
 NiceModal.show(SelectUserModal, { ... })
 
-// async-modal-render
+// async-modal-render-native
 // 显示的持久化选项
 render(MyModal, { ... }, { persistent: 'unique-modal', openField: 'open' })
 
@@ -169,7 +169,7 @@ destroy({ persistent: 'unique-modal' })
 
 ### 2.4 完善的 TypeScript 类型支持
 
-`async-modal-render` 提供了优秀的 TypeScript 类型推导能力。
+`async-modal-render-native` 提供了优秀的 TypeScript 类型推导能力。
 
 - **入参类型约束**：自动检查传入的 `props` 是否符合组件定义。
 - **返回值类型推导**：`await render(...)` 的返回值类型会自动推导为组件回调函数的参数类型。
@@ -181,7 +181,7 @@ destroy({ persistent: 'unique-modal' })
 // 当前"version": "1.2.13", 版本，填写了第一个泛型就必须补全后续的两个泛型
 const data = await NiceModal.show<string, MyModalProps, MyModalProps>(MyModal)
 
-// async-modal-render ✅ 自动推导 result 类型，无需手动泛型
+// async-modal-render-native ✅ 自动推导 result 类型，无需手动泛型
 const result = await render(
   MyModal,
   { visible: true },

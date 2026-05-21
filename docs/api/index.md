@@ -1,6 +1,6 @@
 # API
 
-React Native 版本不提供静态 `asyncModalRender()`。所有弹窗都通过 `AsyncModalRenderProvider` / `useAsyncModalRenderContext()` 或 `useAsyncModalRender()` 的 `holder` 渲染。
+所有弹窗都通过 `AsyncModalRenderProvider` / `useAsyncModalRenderContext()` 或 `useAsyncModalRender()` 的 `holder` 渲染。
 
 ## useAsyncModalRender
 

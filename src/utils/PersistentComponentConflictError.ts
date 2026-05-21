@@ -5,7 +5,7 @@
 export class PersistentComponentConflictError extends Error {
   constructor(public persistentKey: string | symbol | number) {
     super(
-      `[async-modal-render] Persistent key "${String(persistentKey)}" is already in use by a different component. ` +
+      `[async-modal-render-native] Persistent key "${String(persistentKey)}" is already in use by a different component. ` +
       `Using different components with the same persistent key will cause React state to be lost. ` +
       `Please use a different persistent key or destroy the existing modal first.`
     );

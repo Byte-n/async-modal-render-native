@@ -5,7 +5,7 @@ export type DestroyModal = () => void;
 
 /**
  * 弹窗组件的基础属性接口
- * 所有通过 async-modal-render 调用的组件都应该符合此接口（或通过 mapper 适配）
+ * 所有通过 async-modal-render-native 调用的组件都应该符合此接口（或通过 mapper 适配）
  */
 export interface AsyncModalProps {
   /**
