@@ -1,21 +1,10 @@
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
-import { AsyncModalProps, AsyncModalRenderProvider, useAsyncModalRenderContext } from '../src';
+import { AsyncModalRenderProvider, useAsyncModalRenderContext } from '../src';
+import { TestModal } from './helpers/modals';
 
-const TestModal: React.FC<AsyncModalProps & { title: string; open?: boolean }> = ({ title, open = true, onOk }) => {
-  if (!open) return null;
-  return (
-    <View testID="test-modal">
-      <Text testID="modal-title">{title}</Text>
-      <Pressable testID="ok-button" onPress={() => onOk?.('context-confirmed')}>
-        <Text>OK</Text>
-      </Pressable>
-    </View>
-  );
-};
-
-describe('AsyncModalRenderContext', () => {
+describe('AsyncModalRenderContext basic flows', () => {
   it('provides render ability through AsyncModalRenderProvider', async () => {
     const onResult = jest.fn();
     const Consumer = () => {
@@ -42,7 +31,7 @@ describe('AsyncModalRenderContext', () => {
     expect(screen.getByTestId('modal-title')).toHaveTextContent('Context Modal');
     fireEvent.press(screen.getByTestId('ok-button'));
 
-    await waitFor(() => expect(onResult).toHaveBeenCalledWith('context-confirmed'));
+    await waitFor(() => expect(onResult).toHaveBeenCalledWith('confirmed'));
     expect(screen.queryByTestId('test-modal')).toBeNull();
   });
 

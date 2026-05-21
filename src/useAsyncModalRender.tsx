@@ -97,13 +97,17 @@ export function useAsyncModalRender() {
   );
 
   const renderQuietFactory = useCallback<AsyncModalRenderQuietFactory>(
-    (Comp, props, options) => renderFactory(Comp, props, { ...options, quiet: true }),
-    [render],
+    (Comp, props, options) => {
+      return renderFactory(Comp, props, { ...options, quiet: true });
+    },
+    [renderFactory],
   );
 
   const renderPersistentFactory = useCallback<AsyncModalRenderPersistentFactory>(
-    (Comp, props, options) => renderFactory(Comp, props, options),
-    [render],
+    (Comp, props, options) => {
+      return renderFactory(Comp, props, options);
+    },
+    [renderFactory],
   );
 
   return {
