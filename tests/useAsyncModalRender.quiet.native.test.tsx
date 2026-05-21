@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
-import { AsyncModalRenderCancelError, useAsyncModalRender } from '../src';
-import { DefaultPropsModal, ErrorCancelModal, TestModal } from './helpers/modals';
+import { useAsyncModalRender } from '../src';
+import { ErrorCancelModal, TestModal } from './helpers/modals';
 
 describe('useAsyncModalRender quiet and destroy flows', () => {
   it('renderQuiet resolves undefined on cancel', async () => {

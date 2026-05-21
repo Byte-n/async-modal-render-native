@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { AsyncModalRenderCancelError, useAsyncModalRender } from '../src';
-import { DefaultPropsModal, ErrorCancelModal, TestModal } from './helpers/modals';
+import { DefaultPropsModal, TestModal } from './helpers/modals';
 
 describe('useAsyncModalRender render flows', () => {
   it('renders a modal through holder and resolves with onOk value', async () => {
