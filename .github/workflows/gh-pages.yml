@@ -3,31 +3,42 @@ name: github pages
 on:
   push:
     branches:
-      - main # default branch
-  workflow_dispatch: # 允许手动触发
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
-          # 如果配置 themeConfig.lastUpdated 为 false，则不需要添加该参数以加快检出速度
           fetch-depth: 0
-      - name: Install pnpm
-        run: npm install -g pnpm
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
       - name: Install dependencies
-        run: pnpm install
-      - name: Build with dumi
-        # 文档编译命令，如果是 react 模板需要修改为 npm run docs:build
+        run: pnpm install --frozen-lockfile
+
+      - name: Build with Docusaurus
         run: pnpm run docs:build
-      # - name: Deploy
-      #   uses: peaceiris/actions-gh-pages@v3.7.3
-      #   with:
-      #     deploy_key: ${{ secrets.HG_PAGES_GITHUB_TOKEN }}
-      #     # 文档目录，如果是 react 模板需要修改为 docs-dist
-      #     publish_dir: ./docs-dist
+
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
